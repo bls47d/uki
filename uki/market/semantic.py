@@ -75,7 +75,7 @@ GRADUATE_DEGREE = re.compile(
 )
 MIXED_WORK_HEADING = re.compile(
     r"^(?:experience\s*(?:&|and|/)\s*projects?|projects?\s*(?:&|and|/)\s*experiences?|"
-    r"опыт\s*(?:и|/)\s*проекты)\s*:?$", re.I,
+    r"(?:(?:практический|профессиональный|прикладной)\s+)?опыт(?:\s+работы)?\s*(?:и|/|&)\s*проекты)\s*:?$", re.I,
 )
 PLACEMENT_ROLE = re.compile(r"\b(?:intern\w*|trainee|стаж[её]р\w*|стажировк\w*|тағылымдамашы)\b", re.I)
 PLACEMENT_PROJECT = re.compile(
@@ -117,6 +117,32 @@ RELATED_EARLY_CAREER_FAMILIES = (
     frozenset({"software", "quality", "enterprise_systems"}),
     frozenset({"infrastructure", "it_support", "security"}),
 )
+EMPLOYER_ROLE = re.compile(
+    WORK_ROLE_WORD.pattern + r"|(?<!\w)(?:head of|department lead|specialist|tester|placement|"
+    r"руководител\w*|специалист\w*|администратор\w*|практикант\w*|"
+    r"өндірістік практика|тағылымдамашы\w*)(?!\w)", re.I,
+)
+NON_WORK_CONTEXT = re.compile(
+    r"\b(?:personal project|academic project|coursework|capstone|boot ?camp|hackathon|"
+    r"учебн\w*\s+(?:проект\w*|курс\w*)|хакатон\w*)\b", re.I,
+)
+ORG_LABEL = re.compile(r"^(?:employer|company|client|организация|работодатель|компания|клиент)\s*:\s*", re.I)
+ORG_MARKER = re.compile(
+    r"\b(?:inc|llc|ltd|gmbh|university|hospital|clinic|laboratory|"
+    r"тоо|ао|ип|университет\w*|поликлиник\w*|лаборатори\w*)\b", re.I,
+)
+SERVICE_OPERATION = re.compile(
+    r"\b(?:automati[sz]\w*|administer\w*|audit\w*|"
+    r"автоматизац\w*|автоматизир\w*|администрир\w*|аудит\w*)\b", re.I,
+)
+COMPLETED_DELIVERY = re.compile(
+    r"^(?:built|developed|implemented|created|wrote|integrated|trained|"
+    r"разработал[аи]?|реализовал[аи]?|создал[аи]?|настроил[аи]?|"
+    r"жасады|әзірледі|енгізді)\b", re.I,
+)
+EMPLOYER_ACTION = re.compile(JUNIOR_DELIVERY.pattern + "|" + COMPLETED_DELIVERY.pattern, re.I)
+BUSINESS_SYSTEM = re.compile(r"\b(?:crm|erp|chat[ -]?bots?|чат[ -]?бот\w*)\b", re.I)
+ROLE_ORG_SEPARATOR = re.compile(r"\s+(?:at|@|\||[–—])\s+", re.I)
 RIDGE_PENALTIES = (.001, .01, .1, 1., 10., 100.)
 CONTACT = re.compile(r"[\w.+-]+@[\w.-]+\.[a-z]{2,}|https?://\S+|\+\d[\d ()-]{7,}\d", re.I)
 
@@ -362,6 +388,68 @@ def substantial_placement_evidence(blocks, as_of):
     return "\n".join(evidence) if delivered else ""
 
 
+def early_employer_work_evidence(text):
+    """Recover technical work tied to a role and organization regardless of dates."""
+    from uki.resume.evidence import (
+        BULLET, DATE_RANGE, DATE_TOKEN, card_accomplishments, card_action, card_section, normalized_lines,
+    )
+
+    def organization(line, *, inline=False):
+        clean = DATE_RANGE.sub("", line).strip(" |–—-")
+        label = ORG_LABEL.match(clean)
+        name = clean[label.end():].strip() if label else clean
+        if (not name or BULLET.match(line) or len(name.split()) > 10
+                or card_section(name) or re.fullmatch(DATE_TOKEN, name, re.I)
+                or NON_WORK_CONTEXT.search(name) or card_action(name, EMPLOYER_ACTION)):
+            return False
+        return bool(label or ORG_MARKER.search(name) or (
+            not EMPLOYER_ROLE.search(name) and name[0].isupper()
+            and (inline or len(name.split()) > 1 or name.isupper())
+        ))
+
+    def role_and_organization(index):
+        line = DATE_RANGE.sub("", lines[index]).strip(" |–—-")
+        if BULLET.match(line) or len(line.split()) > 14:
+            return None
+        parts = ROLE_ORG_SEPARATOR.split(line, maxsplit=1)
+        if any(NON_WORK_CONTEXT.search(part) for part in parts):
+            return None
+        if len(parts) == 2:
+            for title, org in (parts, parts[::-1]):
+                if EMPLOYER_ROLE.search(title) and organization(org, inline=True):
+                    return line, index + 1
+        elif (EMPLOYER_ROLE.search(line) and not card_action(line, EMPLOYER_ACTION)
+              and index + 1 < len(lines) and organization(lines[index + 1])):
+            return f"{line} | {lines[index + 1]}", index + 2
+        return None
+
+    lines = normalized_lines(text)
+    roles = {i: role for i in range(len(lines)) if (role := role_and_organization(i))}
+    in_work = False
+    evidence = []
+    for i, line in enumerate(lines):
+        if heading := card_section(line):
+            in_work = heading == "experience" or bool(MIXED_WORK_HEADING.fullmatch(line))
+            continue
+        if not in_work or i not in roles:
+            continue
+        header, start = roles[i]
+        if (i and COURSE_ENTRY.search(lines[i - 1])) or (
+                TRAINING_ROLE.search(header) and not RESEARCH_ROLE.search(header)):
+            continue
+        end = next((j for j in range(start, len(lines))
+                    if j in roles or card_section(lines[j]) or DATE_RANGE.search(lines[j])), len(lines))
+        duties = card_accomplishments(["Experience", *lines[start:end]], EMPLOYER_ACTION)
+        concrete = [duty for duty in duties if card_action(duty, EMPLOYER_ACTION)
+                    and not NON_WORK_CONTEXT.search(duty)
+                    and (WORK_ARTIFACT.search(duty) or BUSINESS_SYSTEM.search(duty))
+                    and (OPERATIONAL_DELIVERY.search(duty) or SERVICE_OPERATION.search(duty)
+                         or (COMPLETED_DELIVERY.match(duty) and WORK_FUNCTION.search(duty)))]
+        if concrete:
+            evidence.append(" ".join([header, *concrete]))
+    return "\n".join(evidence)
+
+
 def resume_scope_evidence(text):
     """Read dated work and technical research separately from coursework and projects."""
     from uki.resume.evidence import (
@@ -461,7 +549,7 @@ def ranked_early_career_families(scores, families, levels):
     return [family for similarity, family in ranking if similarity >= minimum]
 
 
-def estimate_early_career(scores, index, *, junior_first=False, allow_internships=True):
+def estimate_early_career(scores, index, *, junior_first=False, allow_internships=True, compare_levels=False):
     if "matching_scope" not in index or "family" not in index:
         return None
     families, levels = index["family"], index["matching_scope"]
@@ -473,10 +561,12 @@ def estimate_early_career(scores, index, *, junior_first=False, allow_internship
     )
     if junior_first:
         stages = stages[::-1]
+    alternatives = []
     for level, same_scope, related_scope in stages:
         if level == "intern" and not allow_internships:
             continue
         level_mask = levels == level
+        direct, related = [], []
         for family in ranked:
             peers = next((group for group in RELATED_EARLY_CAREER_FAMILIES if family in group), {family})
             pools = (
@@ -488,8 +578,14 @@ def estimate_early_career(scores, index, *, junior_first=False, allow_internship
                 result = estimate(np.where(pool, scores, -np.inf), pay, undisclosed, predictions,
                                   use_predictions=False, scope=scope, family=family)
                 if result and result.advertised_count >= MIN_EARLY_CAREER_COMPARABLES:
-                    return result
-    return None
+                    if not compare_levels:
+                        return result
+                    best_matches = np.sort(scores[pool & np.isfinite(pay) & np.isfinite(scores)])[-5:]
+                    eligible_groups = direct if scope == same_scope else related
+                    eligible_groups.append((float(best_matches.mean()), result))
+                    break
+        alternatives.extend(direct or related)
+    return max(alternatives, key=lambda match: match[0])[1] if alternatives else None
 
 
 def has_delivery_ownership(text):
@@ -534,7 +630,9 @@ def estimate_ownership_matches(scores, index):
 def estimate_resume(text, index_path, model_dir):
     months, early, work_evidence, graduate_research = resume_scope_evidence(text)
     research_benchmark = graduate_research and months < 12
-    query = work_evidence if work_evidence and (early or research_benchmark) else text
+    employer_work = early_employer_work_evidence(text) if early and not work_evidence else ""
+    query = (work_evidence or employer_work) if early or research_benchmark else ""
+    query = query or text
     queries = resume_vectors(query, model_dir)
     if queries is None:
         return None
@@ -545,7 +643,7 @@ def estimate_resume(text, index_path, model_dir):
         scores = experience_compatible(scores, index, months, early)
         if early or research_benchmark:
             return estimate_early_career(scores, index, junior_first=bool(work_evidence),
-                                         allow_internships=not research_benchmark)
+                                         allow_internships=not research_benchmark, compare_levels=bool(employer_work))
         owns_delivery = has_delivery_ownership(text)
         if (months >= 12 or owns_delivery) and "matching_scope" in index:
             is_internship = index["matching_scope"] == "intern"

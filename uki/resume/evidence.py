@@ -275,6 +275,19 @@ CARD_SECTION = {
     "personalprojects": "projects", "selectedprojects": "projects",
     "technologies/languages": "skills", "pl and tech stack": "skills",
 }
+CARD_RUSSIAN_HEADINGS = {
+    "experience": re.compile(r"(?:(?:практический|проектный|рабочий)\s+опыт)(?:\s+работы)?"),
+    "projects": re.compile(
+        r"(?:(?:практический|профессиональный|проектный|прикладной)\s+)?"
+        r"опыт(?:\s+работы)?\s+(?:и|&)\s+проекты"
+        r"|(?:(?:инженерные|учебные|личные|практические)\s+(?:и\s+)?){1,2}проекты"
+    ),
+    "skills": re.compile(r"(?:ключевые\s+)?навыки\s+(?:и|&)\s+компетенции"),
+    "education": re.compile(
+        r"(?:высшее\s+)?образование\s+(?:и|&)\s+(?:(?:экспертный\s+)?опыт|сертификаты)"
+    ),
+}
+TASK_ADVERB = re.compile(r"^(?:успешно|самостоятельно|полностью)\s+", re.I)
 TASK_LEAD = re.compile(
     r"^(?:started working|working as|taught\b|participated\b|collected\b|development and support\b|as (?:part of|a first)\b|i (?:used|worked|built|developed|created|designed|implemented)\b|"
     r"(?:participation|implementation|development|creation|optimization|automation|configuration|"
@@ -282,7 +295,7 @@ TASK_LEAD = re.compile(
     r"(?:data mining|cross-platform testing|functional testing|contractor management|"
     r"code quality control|graphics processing|communication with|report generation|functional and integration tests|work with|working with|post content|hands-on experience with)\b|"
     r"(?:[сc]оздание|проектировани[ея]|разработка|формирование|рефакторинг|поиск и|"
-    r"реализация|настройка|оптимизация|автоматизация|анализ|приемка|приёмка|"
+    r"реализация|настройка|оптимизация|автоматизация|администрирование|анализ|приемка|приёмка|выстроил[аи]?|разрабатыва\w*|"
     r"выявление|ведение|сопровождение|участие|работал[аи]?|работа (?:над|с)|тестирование|подготовка|по итогам работы)\b)",
     re.I,
 )
@@ -320,10 +333,14 @@ CARD_DURATION = re.compile(rf"{QUANTITY}\s+(?:hrs?|mins?|secs?|мс|сек|ми�
 def card_section(line):
     clean = re.sub(r"^[#*]+\s*|[ _━─═]{3,}$|\s*[#*_]+$", "", line).rstrip(':').strip().casefold()
     clean = re.sub(r"\s+[0-9]{1,2}$", "", clean)
-    return section(clean) or CARD_SECTION.get(clean) or CARD_SECTION.get(re.sub(r"\s+", "", clean))
+    key = section(clean) or CARD_SECTION.get(clean) or CARD_SECTION.get(re.sub(r"\s+", "", clean))
+    if key:
+        return key
+    return next((key for key, pattern in CARD_RUSSIAN_HEADINGS.items() if pattern.fullmatch(clean)), None)
 
 
 def card_action(line, action):
+    line = TASK_ADVERB.sub("", line)
     match = PROJECT_TASK_PREFIX.match(line) or INLINE_TASK.match(line)
     return bool(action.match(line) or TASK_LEAD.match(line) or RESULT_LABEL.match(line)
                 or re.match(r"^(?:project description|key responsibilities)\s*:", line, re.I) or

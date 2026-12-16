@@ -58,6 +58,68 @@ class SemanticShortlistTests(unittest.TestCase):
         self.assertEqual((result.comparison_family, result.comparison_scope, result.estimate_kzt),
                          ('ml_ai', 'same_role_junior_benchmark', 600_000))
 
+    def test_undated_work_requires_a_named_organization_and_concrete_deliverable(self):
+        from uki.market.semantic import resume_experience_scope, early_employer_work_evidence
+
+        text = """Second-year computer science student
+Practical skills
+Experience and Projects
+Data analyst at Example Logistics
+Deployed a dashboard to track missing shipments for regional dispatch.
+Academic projects
+Built a game for coursework using Unity.
+Education
+Example University
+"""
+        self.assertEqual(resume_experience_scope(text), (0, True))
+        self.assertIn("missing shipments", early_employer_work_evidence(text))
+        self.assertNotIn("Unity", early_employer_work_evidence(text))
+        self.assertEqual(early_employer_work_evidence(text.replace(" at Example Logistics", "")), "")
+        self.assertEqual(early_employer_work_evidence(text.replace(
+            "Deployed a dashboard to track missing shipments for regional dispatch.",
+            "Explored Python and attended team meetings.",
+        )), "")
+        self.assertEqual(early_employer_work_evidence(text.replace(
+            "Deployed a dashboard to track missing shipments for regional dispatch.",
+            "Developing a dashboard to track missing shipments for regional dispatch.",
+        )), "")
+
+    def test_dated_employer_integration_counts_as_concrete_work(self):
+        from uki.market.semantic import early_employer_work_evidence, resume_experience_scope
+
+        text = """Second-year computer science student
+Experience
+Example Learning | AI Engineer, May 2024 - August 2024
+Integrated the chatbot with external APIs to retrieve real-time information for customers.
+Projects
+Integrated three tools for a personal chatbot prototype.
+Education
+Example University
+"""
+        self.assertEqual(resume_experience_scope(text), (4, True))
+        evidence = early_employer_work_evidence(text)
+        self.assertIn("real-time information", evidence)
+        self.assertNotIn("prototype", evidence)
+
+    def test_undated_work_compares_levels_by_relevance_and_excludes_senior_roles(self):
+        import numpy as np
+
+        from uki.market.semantic import estimate_early_career
+
+        scores = np.array([.92] * 5 + [.91] * 5 + [.99] * 5)
+        index = {
+            'family': np.array(['software'] * 15),
+            'matching_scope': np.array(['intern'] * 5 + ['junior'] * 5 + ['senior'] * 5),
+            'pay': np.array([180_000.] * 5 + [310_000.] * 5 + [900_000.] * 5),
+            'undisclosed': np.zeros(15, dtype=bool),
+            'predictions': np.full(15, np.nan),
+        }
+        result = estimate_early_career(scores, index, compare_levels=True)
+        self.assertEqual(result.estimate_kzt, 180_000)
+        scores[5:10] = .93
+        result = estimate_early_career(scores, index, compare_levels=True)
+        self.assertEqual(result.estimate_kzt, 310_000)
+
     def test_coaching_and_non_delivery_residency_do_not_count_as_professional_tenure(self):
         from uki.market.semantic import resume_experience_scope
 

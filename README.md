@@ -52,6 +52,10 @@ A comparison needs 5 posted salaries. Examples of completed work\
 can put junior jobs ahead of internships, and graduate research\
 with under a year of work can lead to a junior-only comparison.
 
+Concrete work for an employer can qualify a résumé for junior roles\
+even when the dates are missing. Üki compares internships and junior\
+roles using the average score of each group's 5 closest paid listings.
+
 In the general search, a year of work or evidence of leading delivery\
 rules out internships. If the person led delivery, Üki first checks\
 the 20 closest senior, lead, or similar roles. If fewer than 5 list\
