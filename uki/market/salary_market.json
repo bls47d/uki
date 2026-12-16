@@ -1,0 +1,1023 @@
+{
+  "version": 2,
+  "as_of": "2026-12-13",
+  "market": "KZ",
+  "currency": "KZT",
+  "target": 0.625,
+  "training_rows": 2613,
+  "junior_pools": {
+    "analytics_bi": {
+      "n": 22,
+      "band": [
+        300000,
+        525000,
+        1000000
+      ],
+      "local": 7,
+      "peers": {
+        "data_ai": 1,
+        "data_engineering": 3,
+        "ml_ai": 11
+      }
+    },
+    "business_analysis": {
+      "n": 35,
+      "band": [
+        275000,
+        500000,
+        782500
+      ],
+      "local": 22,
+      "peers": {
+        "analytics_bi": 7,
+        "product_design": 6
+      }
+    },
+    "data_ai": {
+      "n": 22,
+      "band": [
+        300000,
+        525000,
+        1000000
+      ],
+      "local": 1,
+      "peers": {
+        "analytics_bi": 7,
+        "data_engineering": 3,
+        "ml_ai": 11
+      }
+    },
+    "data_engineering": {
+      "n": 22,
+      "band": [
+        300000,
+        525000,
+        1000000
+      ],
+      "local": 3,
+      "peers": {
+        "analytics_bi": 7,
+        "data_ai": 1,
+        "ml_ai": 11
+      }
+    },
+    "enterprise_systems": {
+      "n": 126,
+      "band": [
+        256000,
+        500000,
+        800000
+      ],
+      "local": 3,
+      "peers": {
+        "software": 101,
+        "business_analysis": 22
+      }
+    },
+    "infrastructure": {
+      "n": 50,
+      "band": [
+        200000,
+        400000,
+        550000
+      ],
+      "local": 27,
+      "peers": {
+        "security": 1,
+        "it_support": 22
+      }
+    },
+    "it_support": {
+      "n": 49,
+      "band": [
+        200000,
+        375000,
+        550000
+      ],
+      "local": 22,
+      "peers": {
+        "infrastructure": 27
+      }
+    },
+    "ml_ai": {
+      "n": 22,
+      "band": [
+        300000,
+        525000,
+        1000000
+      ],
+      "local": 11,
+      "peers": {
+        "analytics_bi": 7,
+        "data_ai": 1,
+        "data_engineering": 3
+      }
+    },
+    "product_design": {
+      "n": 28,
+      "band": [
+        275000,
+        500000,
+        600000
+      ],
+      "local": 6,
+      "peers": {
+        "business_analysis": 22
+      }
+    },
+    "project_management": {
+      "n": 38,
+      "band": [
+        250000,
+        475000,
+        875000
+      ],
+      "local": 10,
+      "peers": {
+        "business_analysis": 22,
+        "product_design": 6
+      }
+    },
+    "quality": {
+      "n": 150,
+      "band": [
+        270000,
+        450000,
+        600000
+      ],
+      "local": 27,
+      "peers": {
+        "software": 101,
+        "it_support": 22
+      }
+    },
+    "security": {
+      "n": 28,
+      "band": [
+        225000,
+        400000,
+        700000
+      ],
+      "local": 1,
+      "peers": {
+        "infrastructure": 27
+      }
+    },
+    "software": {
+      "n": 131,
+      "band": [
+        270000,
+        500000,
+        800000
+      ],
+      "local": 101,
+      "peers": {
+        "enterprise_systems": 3,
+        "quality": 27
+      }
+    }
+  },
+  "specialist_pools": {
+    "ml_ai": {
+      "n": 25,
+      "point": 1750000,
+      "upper": 2000000
+    },
+    "software": {
+      "n": 74,
+      "point": 1650000,
+      "upper": 1875000
+    },
+    "tech_leadership": {
+      "n": 20,
+      "point": 1500000,
+      "upper": 1500000
+    }
+  },
+  "intern_pool": {
+    "n": 13,
+    "band": [
+      175000,
+      225000,
+      290000
+    ]
+  },
+  "families": {
+    "_data": {
+      "all": {
+        "n": 265,
+        "band": [
+          400000,
+          875000,
+          1550000
+        ]
+      },
+      "grades": {
+        "intern": {
+          "n": 1,
+          "band": [
+            250000,
+            250000,
+            250000
+          ]
+        },
+        "junior": {
+          "n": 22,
+          "band": [
+            300000,
+            525000,
+            1000000
+          ]
+        },
+        "lead": {
+          "n": 8,
+          "band": [
+            750000,
+            1200000,
+            1200000
+          ]
+        },
+        "middle": {
+          "n": 55,
+          "band": [
+            600000,
+            1000000,
+            1750000
+          ]
+        },
+        "senior": {
+          "n": 25,
+          "band": [
+            900000,
+            1600000,
+            1750000
+          ]
+        }
+      }
+    },
+    "analytics_bi": {
+      "all": {
+        "n": 59,
+        "band": [
+          275000,
+          600000,
+          875000
+        ]
+      },
+      "grades": {
+        "junior": {
+          "n": 7,
+          "band": [
+            350000,
+            527000,
+            1000000
+          ]
+        },
+        "lead": {
+          "n": 1,
+          "band": [
+            750000,
+            750000,
+            750000
+          ]
+        },
+        "middle": {
+          "n": 7,
+          "band": [
+            500000,
+            600000,
+            725000
+          ]
+        },
+        "senior": {
+          "n": 1,
+          "band": [
+            650000,
+            650000,
+            650000
+          ]
+        }
+      }
+    },
+    "business_analysis": {
+      "all": {
+        "n": 206,
+        "band": [
+          400000,
+          700000,
+          1148000
+        ]
+      },
+      "grades": {
+        "intern": {
+          "n": 2,
+          "band": [
+            175000,
+            300000,
+            300000
+          ]
+        },
+        "junior": {
+          "n": 22,
+          "band": [
+            275000,
+            500000,
+            950000
+          ]
+        },
+        "lead": {
+          "n": 2,
+          "band": [
+            600000,
+            700000,
+            700000
+          ]
+        },
+        "middle": {
+          "n": 60,
+          "band": [
+            500000,
+            700000,
+            800000
+          ]
+        },
+        "senior": {
+          "n": 9,
+          "band": [
+            1000000,
+            1350000,
+            1350000
+          ]
+        }
+      }
+    },
+    "data_ai": {
+      "all": {
+        "n": 30,
+        "band": [
+          425000,
+          700000,
+          900000
+        ]
+      },
+      "grades": {
+        "junior": {
+          "n": 1,
+          "band": [
+            300000,
+            300000,
+            300000
+          ]
+        },
+        "middle": {
+          "n": 3,
+          "band": [
+            320000,
+            500000,
+            600000
+          ]
+        },
+        "senior": {
+          "n": 2,
+          "band": [
+            900000,
+            1750000,
+            1750000
+          ]
+        }
+      }
+    },
+    "data_engineering": {
+      "all": {
+        "n": 44,
+        "band": [
+          500000,
+          875000,
+          1350000
+        ]
+      },
+      "grades": {
+        "junior": {
+          "n": 3,
+          "band": [
+            275000,
+            350000,
+            400000
+          ]
+        },
+        "middle": {
+          "n": 14,
+          "band": [
+            600000,
+            700000,
+            1000000
+          ]
+        },
+        "senior": {
+          "n": 3,
+          "band": [
+            675000,
+            1750000,
+            1750000
+          ]
+        }
+      }
+    },
+    "enterprise_systems": {
+      "all": {
+        "n": 15,
+        "band": [
+          271959,
+          550000,
+          1000000
+        ]
+      },
+      "grades": {
+        "junior": {
+          "n": 3,
+          "band": [
+            350000,
+            900000,
+            1000000
+          ]
+        },
+        "lead": {
+          "n": 1,
+          "band": [
+            550000,
+            550000,
+            550000
+          ]
+        }
+      }
+    },
+    "infrastructure": {
+      "all": {
+        "n": 443,
+        "band": [
+          225000,
+          450000,
+          825000
+        ]
+      },
+      "grades": {
+        "junior": {
+          "n": 27,
+          "band": [
+            225000,
+            400000,
+            700000
+          ]
+        },
+        "lead": {
+          "n": 5,
+          "band": [
+            400000,
+            600000,
+            1000000
+          ]
+        },
+        "middle": {
+          "n": 26,
+          "band": [
+            500000,
+            800000,
+            950000
+          ]
+        },
+        "senior": {
+          "n": 6,
+          "band": [
+            1000000,
+            1000000,
+            1550000
+          ]
+        }
+      }
+    },
+    "it_support": {
+      "all": {
+        "n": 308,
+        "band": [
+          200000,
+          320000,
+          490000
+        ]
+      },
+      "grades": {
+        "junior": {
+          "n": 22,
+          "band": [
+            200000,
+            350000,
+            490000
+          ]
+        },
+        "lead": {
+          "n": 1,
+          "band": [
+            600000,
+            600000,
+            600000
+          ]
+        },
+        "middle": {
+          "n": 1,
+          "band": [
+            250000,
+            250000,
+            250000
+          ]
+        }
+      }
+    },
+    "ml_ai": {
+      "all": {
+        "n": 132,
+        "band": [
+          500000,
+          1200000,
+          1750000
+        ]
+      },
+      "grades": {
+        "intern": {
+          "n": 1,
+          "band": [
+            250000,
+            250000,
+            250000
+          ]
+        },
+        "junior": {
+          "n": 11,
+          "band": [
+            300000,
+            550000,
+            1250000
+          ]
+        },
+        "lead": {
+          "n": 7,
+          "band": [
+            1200000,
+            1200000,
+            1200000
+          ]
+        },
+        "middle": {
+          "n": 31,
+          "band": [
+            600000,
+            1350000,
+            1750000
+          ]
+        },
+        "senior": {
+          "n": 19,
+          "band": [
+            1000000,
+            1400000,
+            2000000
+          ]
+        }
+      }
+    },
+    "product_design": {
+      "all": {
+        "n": 83,
+        "band": [
+          350000,
+          650000,
+          1325000
+        ]
+      },
+      "grades": {
+        "junior": {
+          "n": 6,
+          "band": [
+            275000,
+            500000,
+            600000
+          ]
+        },
+        "middle": {
+          "n": 19,
+          "band": [
+            600000,
+            650000,
+            900000
+          ]
+        },
+        "senior": {
+          "n": 5,
+          "band": [
+            700000,
+            1600000,
+            1975000
+          ]
+        }
+      }
+    },
+    "project_management": {
+      "all": {
+        "n": 95,
+        "band": [
+          380938,
+          800000,
+          1200000
+        ]
+      },
+      "grades": {
+        "junior": {
+          "n": 10,
+          "band": [
+            100000,
+            450000,
+            875000
+          ]
+        },
+        "lead": {
+          "n": 2,
+          "band": [
+            1500000,
+            1500000,
+            1500000
+          ]
+        },
+        "middle": {
+          "n": 11,
+          "band": [
+            550000,
+            700000,
+            1500000
+          ]
+        },
+        "senior": {
+          "n": 6,
+          "band": [
+            450000,
+            1500000,
+            1500000
+          ]
+        }
+      }
+    },
+    "quality": {
+      "all": {
+        "n": 129,
+        "band": [
+          300000,
+          600000,
+          960000
+        ]
+      },
+      "grades": {
+        "intern": {
+          "n": 2,
+          "band": [
+            200000,
+            290000,
+            290000
+          ]
+        },
+        "junior": {
+          "n": 27,
+          "band": [
+            275000,
+            400000,
+            500000
+          ]
+        },
+        "lead": {
+          "n": 2,
+          "band": [
+            700000,
+            1500000,
+            1500000
+          ]
+        },
+        "middle": {
+          "n": 33,
+          "band": [
+            475000,
+            750000,
+            950000
+          ]
+        },
+        "senior": {
+          "n": 4,
+          "band": [
+            375000,
+            700000,
+            960000
+          ]
+        }
+      }
+    },
+    "security": {
+      "all": {
+        "n": 100,
+        "band": [
+          250000,
+          500000,
+          790000
+        ]
+      },
+      "grades": {
+        "junior": {
+          "n": 1,
+          "band": [
+            270000,
+            270000,
+            270000
+          ]
+        },
+        "lead": {
+          "n": 3,
+          "band": [
+            355000,
+            355000,
+            1000000
+          ]
+        },
+        "middle": {
+          "n": 6,
+          "band": [
+            300000,
+            550000,
+            1000000
+          ]
+        }
+      }
+    },
+    "software": {
+      "all": {
+        "n": 895,
+        "band": [
+          200000,
+          700000,
+          1200000
+        ]
+      },
+      "grades": {
+        "intern": {
+          "n": 8,
+          "band": [
+            175000,
+            225000,
+            225000
+          ]
+        },
+        "junior": {
+          "n": 101,
+          "band": [
+            250000,
+            500000,
+            800000
+          ]
+        },
+        "lead": {
+          "n": 10,
+          "band": [
+            550000,
+            800000,
+            1300000
+          ]
+        },
+        "middle": {
+          "n": 233,
+          "band": [
+            500000,
+            800000,
+            1200000
+          ]
+        },
+        "senior": {
+          "n": 79,
+          "band": [
+            800000,
+            1350000,
+            1650000
+          ]
+        }
+      }
+    },
+    "tech_leadership": {
+      "all": {
+        "n": 60,
+        "band": [
+          455000,
+          1056850,
+          1500000
+        ]
+      },
+      "grades": {
+        "junior": {
+          "n": 2,
+          "band": [
+            475000,
+            500000,
+            500000
+          ]
+        },
+        "lead": {
+          "n": 19,
+          "band": [
+            900000,
+            1250000,
+            1500000
+          ]
+        },
+        "middle": {
+          "n": 5,
+          "band": [
+            400000,
+            1200000,
+            1500000
+          ]
+        },
+        "senior": {
+          "n": 1,
+          "band": [
+            1000000,
+            1000000,
+            1000000
+          ]
+        }
+      }
+    },
+    "technical_writing": {
+      "all": {
+        "n": 1,
+        "band": [
+          650000,
+          650000,
+          650000
+        ]
+      },
+      "grades": {}
+    }
+  },
+  "validation": {
+    "holdout_start": "2026-09-30",
+    "holdout_rows": 783,
+    "holdout_training_rows": 1307,
+    "all": {
+      "n": 771,
+      "below_target": 0.687,
+      "median_error_kzt": 200000,
+      "median_error_percent": 37.5,
+      "band_coverage": 0.685
+    },
+    "graded": {
+      "n": 259,
+      "below_target": 0.548,
+      "median_error_kzt": 175000,
+      "median_error_percent": 25.0,
+      "band_coverage": 0.734
+    },
+    "graded_role_only": {
+      "n": 260,
+      "below_target": 0.615,
+      "median_error_kzt": 250000,
+      "median_error_percent": 38.0,
+      "band_coverage": 0.723
+    },
+    "junior": {
+      "n": 86,
+      "below_target": 0.535,
+      "median_error_kzt": 112500,
+      "median_error_percent": 25.0,
+      "band_coverage": 0.814
+    }
+  },
+  "skill_demand": {
+    "analytics_bi": [
+      "SQL",
+      "Excel",
+      "Power BI",
+      "Python",
+      "Tableau",
+      "Pandas"
+    ],
+    "business_analysis": [
+      "SQL",
+      "BPMN",
+      "UML",
+      "Jira",
+      "REST APIs",
+      "Postman"
+    ],
+    "data_ai": [
+      "SQL",
+      "Python",
+      "Power BI",
+      "LLMs",
+      "Excel",
+      "Tableau"
+    ],
+    "data_engineering": [
+      "SQL",
+      "ETL",
+      "Python",
+      "Airflow",
+      "PostgreSQL",
+      "Kafka"
+    ],
+    "enterprise_systems": [
+      "1C",
+      "SQL"
+    ],
+    "infrastructure": [
+      "Linux",
+      "CI/CD",
+      "Docker",
+      "Kubernetes",
+      "Prometheus",
+      "Bash"
+    ],
+    "it_support": [
+      "1C",
+      "Active Directory",
+      "SQL",
+      "Linux",
+      "Excel",
+      "Jira"
+    ],
+    "ml_ai": [
+      "Python",
+      "LLMs",
+      "SQL",
+      "PyTorch",
+      "Docker",
+      "RAG"
+    ],
+    "product_design": [
+      "Figma",
+      "Agile",
+      "Jira",
+      "SQL",
+      "BPMN",
+      "LLMs"
+    ],
+    "project_management": [
+      "Agile",
+      "Jira",
+      "Excel",
+      "BPMN",
+      "SQL",
+      "Python"
+    ],
+    "quality": [
+      "Postman",
+      "SQL",
+      "Jira",
+      "CI/CD",
+      "Python",
+      "REST APIs"
+    ],
+    "security": [
+      "SIEM",
+      "Linux",
+      "Python",
+      "OWASP",
+      "Active Directory",
+      "Bash"
+    ],
+    "software": [
+      "PostgreSQL",
+      "Git",
+      "Docker",
+      "REST APIs",
+      "Python",
+      "SQL"
+    ],
+    "tech_leadership": [
+      "CI/CD",
+      "Python",
+      "PostgreSQL",
+      "Kubernetes",
+      "LLMs",
+      "Agile"
+    ],
+    "technical_writing": []
+  },
+  "specialist_opportunities": [
+    {
+      "family": "ml_ai",
+      "grade": "senior",
+      "title": "Senior ML Engineer",
+      "lower": 2000000,
+      "point": 3000000,
+      "upper": 4000000,
+      "tags": [
+        "fraud",
+        "identity",
+        "inference",
+        "vision"
+      ],
+      "source": "https://t.me/ml_jobs_kz/936"
+    }
+  ]
+}
