@@ -113,7 +113,7 @@ python -m pip install -r requirements.txt
 mkdir -p artifacts/e5
 ```
 
-[Download both demo files](https://github.com/adilgereiuly/uki/releases/tag/preview-data) and save them in `artifacts/`.
+[Download both demo files](https://github.com/bls47d/uki/releases/tag/preview-data) and save them in `artifacts/`.
 
 In `artifacts/e5/`, save the [E5 weights](https://huggingface.co/Xenova/multilingual-e5-small/resolve/761b726dd34fb93930e26aab4e9ac3899aa1fa78/onnx/model_quantized.onnx) as `model.onnx`.\
 Save the [tokenizer](https://huggingface.co/Xenova/multilingual-e5-small/resolve/761b726dd34fb93930e26aab4e9ac3899aa1fa78/tokenizer.json) there as `tokenizer.json`.
