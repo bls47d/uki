@@ -10,6 +10,10 @@ Estimate tech salaries in Kazakhstan from a résumé.
 [![Dataset](https://img.shields.io/badge/Dataset-5B3AC7?style=flat-square)](data/vacancies.csv)
 [![Engine](https://img.shields.io/badge/Engine-25324A?style=flat-square)](uki/market/semantic.py)
 
+## Example output
+
+<img src="docs/example-card.png" alt="Üki salary card showing an estimate of ₸1.07 million per month for a fictional software engineer" width="560">
+
 ## From résumé to salary estimate
 
 Üki estimates pay by finding jobs that fit the work shown on a résumé.\
